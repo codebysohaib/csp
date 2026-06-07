@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross Subsidy Program - Check Eligibility</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f6f8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            height: 6px;
+            background: #0b7a3b;
+        }
+
+        .header {
+            background: #fff;
+            padding: 25px 15px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header h1 {
+            color: #0b7a3b;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .urdu-title {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 28px;
+            color: #0b7a3b;
+            margin-top: 10px;
+            line-height: 2;
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            color: #666;
+            font-size: 16px;
+        }
+
+        .urdu-subtitle {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            color: #666;
+            font-size: 18px;
+            line-height: 2;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 650px;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #dfe5e8;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .card-header {
+            background: #0b7a3b;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .card-header h2 {
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        .card-header .urdu {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 20px;
+            line-height: 2;
+        }
+
+        .card-body {
+            padding: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .urdu-label {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            color: #555;
+            font-size: 16px;
+            line-height: 2;
+            margin-bottom: 10px;
+            text-align: right;
+            direction: rtl;
+        }
+
+        input {
+            width: 100%;
+            height: 55px;
+            border: 1px solid #cfd8dc;
+            border-radius: 8px;
+            padding: 0 15px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #0b7a3b;
+            box-shadow: 0 0 0 3px rgba(11,122,59,0.15);
+        }
+
+        .btn {
+            width: 100%;
+            border: none;
+            background: #0b7a3b;
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            background: #086230;
+        }
+
+        .btn-urdu {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 16px;
+            margin-top: 5px;
+            line-height: 1.5;
+            font-weight: normal;
+        }
+
+        .info {
+            margin-top: 25px;
+            background: #f8faf9;
+            border-left: 4px solid #0b7a3b;
+            padding: 15px;
+            color: #555;
+            border-radius: 6px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .info .urdu {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            margin-top: 10px;
+            text-align: right;
+            direction: rtl;
+            line-height: 2;
+            font-size: 15px;
+        }
+
+        .footer {
+            text-align: center;
+            background: #fff;
+            border-top: 1px solid #e0e0e0;
+            padding: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Responsive Design for Tablets and Mobile Devices */
+        @media(max-width: 768px) {
+            .header {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .urdu-title {
+                font-size: 20px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .urdu-subtitle {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .card-header {
+                padding: 15px;
+            }
+
+            .card-header h2 {
+                font-size: 22px;
+            }
+
+            .card-header .urdu {
+                font-size: 18px;
+            }
+
+            .card-body {
+                padding: 20px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            input {
+                height: 48px;
+                font-size: 15px;
+            }
+
+            .btn {
+                padding: 12px;
+                font-size: 16px;
+            }
+
+            .btn-urdu {
+                font-size: 14px;
+            }
+
+            .info {
+                font-size: 14px;
+                padding: 12px;
+            }
+
+            .info .urdu {
+                font-size: 14px;
+            }
+        }
+        
+        /* Extra adjustments for very small phones */
+        @media(max-width: 480px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            .card-header h2 {
+                font-size: 20px;
+            }
+            input {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar"></div>
+
+    <header class="header">
+        <h1>Cross Subsidy Program</h1>
+
+        <div class="urdu-title">
+            کراس سبسڈی پروگرام
+        </div>
+
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+
+            <div class="card-header">
+                <h2>Check Eligibility</h2>
+
+                <div class="urdu">
+                    اپنی اہلیت چیک کریں
+                </div>
+            </div>
+
+            <div class="card-body">
+
+                <div class="form-group">
+
+                    <label for="refNo">
+                        Electricity Reference Number
+                    </label>
+
+                    <div class="urdu-label">
+                        بجلی کا ریفرنس نمبر درج کریں
+                    </div>
+
+                    <input
+                        type="text"
+                        id="refNo"
+                        placeholder="Enter 14 Digit Reference Number">
+
+                </div>
+
+                <button class="btn" onclick="checkEligibility()">
+                    Check Eligibility
+
+                    <span class="btn-urdu">
+                        اہلیت چیک کریں
+                    </span>
+                </button>
+
+                <div class="info">
+
+                    Enter your electricity bill reference number to verify your eligibility for the Cross Subsidy Program.
+
+                    <div class="urdu">
+                        کراس سبسڈی پروگرام میں اپنی اہلیت جانچنے کے لیے اپنے بجلی کے بل کا ریفرنس نمبر درج کریں۔
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        Cross Subsidy Program Eligibility Portal
+    </footer>
+
+    <script>
+        function checkEligibility() {
+
+            const refNo = document.getElementById("refNo").value.trim();
+
+            if (!refNo) {
+                alert("Please enter your reference number.");
+                return;
+            }
+
+            const url =
+                "https://css.pitc.com.pk/check-eligibility?refno=" +
+                encodeURIComponent(refNo);
+
+            window.open(url, "_blank");
+        }
+    </script>
+
+</body>
+</html>
